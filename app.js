@@ -1,4 +1,6 @@
-import {applyColors,readColors} from './color-preferences.js?v=14.8.0';
+import {installBrandLogos} from './brand-logo.js?v=14.8.1';
+import {installHorizontalPan} from './horizontal-pan.js?v=14.8.1';
+import {applyColors,readColors} from './color-preferences.js?v=14.8.1';
 import {installCurrencyDisplay} from './currency-controller.js?v=14.5.2';
 import {withOriginalCurrency} from './currency-display.js?v=14.5.0';
 import {infoCard} from './metric-card.js?v=14.5.0';
@@ -11,7 +13,7 @@ import {installBusinessController} from './business-management-controller.js?v=1
 import {PLAYER_SECTIONS} from './player-management.js?v=14.5.5';
 import {installPlayerController} from './player-management-controller.js?v=14.7.0';
 import {SYSTEM_SECTIONS} from './system-management.js?v=14.8.0';
-import {installSystemController} from './system-controller.js?v=14.8.0';
+import {installSystemController} from './system-controller.js?v=14.8.1';
 import {poolPartnersView} from './jackpot-partnership-view.js?v=14.7.0';
 import {money,signed,number,tone,financialTone,organizationRecords,escape as e,playerId,scenario,columnIndex,rowRecordId,defaultFilters,filterRecords,filterReportColumns,hasColumnFilter,visibleFreezeCount,totals as baseTotals,rowsFor,summaryFor,tableTotals,migrateWorkspace,sortedRows,csv,balances,fishingDetail,chessDetail,datePresetRange,detailTableTotals,defaultFreezeCount,selectionValues,matchesSelection,reconcileFilters} from './core.js?v=14.5.0';
 import {gameIdentity,gameCards,trendChart,gameMetrics} from './detail-views.js?v=14.5.3';
@@ -48,6 +50,8 @@ import {installCmsController} from './cms-controller.js?v=14.7.0';
 
 const colorStorage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
 applyColors(readColors(colorStorage));
+const brandLogos=installBrandLogos();
+installHorizontalPan();
 const DATA=await fetch('./data/demo-data.json?v=9').then(r=>{if(!r.ok)throw Error('資料載入失敗');return r.json();}).then(data=>withOriginalCurrency(()=>expandDemoScenarios(data)));
 const CLIENT_PARAMETERS=await fetch('./data/customer-parameters.json?v=14.5.2').then(r=>{if(!r.ok)throw Error('逐筆示例資料載入失敗');return r.json();});
 const defs=new Map(DATA.reports.map(d=>[d.key,d]));
@@ -139,7 +143,7 @@ function submenuIcon(label,def){
  return uiIcon(category==='dashboard'?({'總覽':'dashboard','遊戲表現':'reports','最近投注':'clock'})[label]:def?reportIcons[def.key]:/獎池|中獎/.test(label)?'jackpot':/帳號|玩家/.test(label)?'players':/權限|白名單|金鑰/.test(label)?'shield':/日誌|紀錄|記錄|報表/.test(label)?'receipt':/現金網/.test(label)?'wallet':/包網|機構|API|渠道/.test(label)?'channels':/遊戲|RTP/.test(label)?'games':/傭金|結算|價差/.test(label)?'wallet':/活動|紅利|免費/.test(label)?'promotion':'settings');
 }
 function renderRail(){
-  $('#rail').innerHTML='<a class="brand" href="#dashboard" data-action="home" aria-label="R&R 儀表板">'+'<img src="assets/rr-logo.svg" alt="R&R" width="108" height="82">'+'</a><nav class="nav-categories">'+menus.map(([key,label])=>'<button class="category '+(category===key?'active':'')+'" data-category="'+key+'" aria-label="'+label+'" aria-expanded="'+(category===key&&submenuOpen)+'">'+navIcon(key)+'<span>'+label+'</span></button>').join('')+'</nav><div class="rail-footer"><button class="language-trigger" data-action="language" aria-expanded="'+languageOpen+'" aria-haspopup="menu">'+img('f6d64.svg')+'<span>繁體中文</span><span class="chevron">'+uiIcon('chevronDown')+'</span></button><small class="version">DEMO · v14.8.0</small></div>';
+  $('#rail').innerHTML='<a class="brand" href="#dashboard" data-action="home" aria-label="R&R 儀表板">'+'<img data-brand-logo="cms" src="assets/rr-logo.svg" alt="R&R" width="108" height="82">'+'</a><nav class="nav-categories">'+menus.map(([key,label])=>'<button class="category '+(category===key?'active':'')+'" data-category="'+key+'" aria-label="'+label+'" aria-expanded="'+(category===key&&submenuOpen)+'">'+navIcon(key)+'<span>'+label+'</span></button>').join('')+'</nav><div class="rail-footer"><button class="language-trigger" data-action="language" aria-expanded="'+languageOpen+'" aria-haspopup="menu">'+img('f6d64.svg')+'<span>繁體中文</span><span class="chevron">'+uiIcon('chevronDown')+'</span></button><small class="version">DEMO · v14.8.1</small></div>';
   const trigger=$('.language-trigger');trigger.querySelector('span').textContent=languageNames[locale];trigger.title=languageNames[locale];
   let old=$('.language-menu');if(old)old.remove();
   if(languageOpen)document.body.insertAdjacentHTML('beforeend','<div class="language-menu" role="menu">'+Object.entries(languageNames).map(([code,name])=>'<button data-lang="'+code+'" role="menuitemradio" aria-checked="'+(locale===code)+'">'+(locale===code?'✓　':'　　')+(code==='vi'?'VN · ':code==='th'?'TH · ':'')+name+'</button>').join('')+'</div>');
@@ -281,7 +285,7 @@ function render({keepMulti=false}={}){
   if(!keepMulti)closeMulti();
   document.documentElement.lang=locale;
   if(submenuOpen){$('#app').classList.remove('nav-closing');cancelRegion($('#submenu'));cancelRegion($('#rail'));}
-  $('#app').classList.toggle('submenu-closed',!submenuOpen);renderRail();renderMenu();renderHeader();renderContent();cmsController?.installBanner();persist();
+  $('#app').classList.toggle('submenu-closed',!submenuOpen);renderRail();renderMenu();renderHeader();renderContent();brandLogos.refresh();cmsController?.installBanner();persist();
   document.documentElement.lang=locale;localized($('#app'));updateNavigationWidths();
   selectControls.enhance();document.title=tr(current().title||'遊戲報表')+' · R&R CMS Demo';renderAssistant();
   animateCharts($('#content'),previousCharts,tr);

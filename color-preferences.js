@@ -34,7 +34,7 @@ export function colorTokens(value){
   '--accent-ink-dark':readableInk(colors.accent,'#303335',true),
   '--accent-ink-light':defaults?'#805F17':readableInk(colors.accent,'#E4EEE9',false)};
 }
-export function applyColors(value,root=document.documentElement){for(const [key,color] of Object.entries(colorTokens(value)))root.style.setProperty(key,color);}
+export function applyColors(value,root=document.documentElement){for(const [key,color] of Object.entries(colorTokens(value)))root.style.setProperty(key,color);if(root.dispatchEvent&&typeof CustomEvent!=='undefined')root.dispatchEvent(new CustomEvent('rr-colors-change',{detail:normalizeColors(value)}));}
 export function readColors(storage){try{const value=JSON.parse(storage.getItem(COLOR_STORAGE_KEY));return value?.schema===1?normalizeColors(value.colors):{...DEFAULT_COLORS};}catch{return {...DEFAULT_COLORS};}}
 export function createColorPreferences({storage,apply=()=>{}}){
  let saved=readColors(storage),draft={...saved},active=false;apply(saved);

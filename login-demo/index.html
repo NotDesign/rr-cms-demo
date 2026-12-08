@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="dark">
   <meta name="description" content="Rotary Riches 遊戲營運管理後台登入示範。">
   <title>Rotary Riches · 登入管理後台 · v14.6.14</title>
-  <link rel="icon" href="assets/rr-favicon.svg?v=14.6.14" type="image/svg+xml" sizes="any">
+  <link data-brand-favicon rel="icon" href="assets/rr-favicon.svg?v=14.6.14" type="image/svg+xml" sizes="any">
   <link rel="preload" href="assets/fonts/noto-sans-tc-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=14.6.14">
   <script src="demo-session.js?v=14.6.14" defer></script>
@@ -19,7 +19,7 @@
   <div class="scene-space" aria-hidden="true"></div>
   <main>
     <section class="login-card" aria-labelledby="login-title">
-      <div class="brand-slot"><span class="brand-placeholder" hidden>ROTARY RICHES</span><img class="brand" src="assets/figma-login-logo.svg" alt="Rotary Riches" width="291.24" height="72.6754"></div>
+      <div class="brand-slot"><span class="brand-placeholder" hidden>ROTARY RICHES</span><img data-brand-logo="login" class="brand" src="assets/figma-login-logo.svg" alt="Rotary Riches" width="291.24" height="72.6754"></div>
       <div class="card-content">
         <div class="heading"><h1 id="login-title">登入管理後台</h1><p class="intro">登入示範後台，預覽營運資訊。</p></div>
         <form id="login-form" novalidate aria-describedby="demo-note">
@@ -45,5 +45,6 @@
   <template id="forgot"><p>輸入您的電子郵件，體驗重設密碼流程。</p><form id="reset-form" novalidate><label for="reset-email">電子郵件</label><input id="reset-email" type="email" inputmode="email" autocomplete="off" placeholder="name@example.com" required aria-describedby="reset-result"><button class="submit" type="submit">示範重設密碼</button><p class="result" id="reset-result" role="status"></p></form><p class="dialog-note">此為示範，不會寄送郵件或傳輸輸入內容。</p></template>
   <template id="language"><p>選擇介面語系示例</p><div class="language-options"><button data-locale="繁體中文" type="button">繁體中文</button><button data-locale="English" type="button">English</button><button data-locale="日本語" type="button">日本語</button></div><p class="dialog-note">此處僅展示語系選擇互動，頁面未提供完整翻譯。</p></template>
   <template id="support"><p>需要登入協助？</p><div class="support-info"><h3>帳戶與存取</h3><p>請聯繫您的組織管理員，確認帳戶狀態與存取權限。</p><h3>密碼協助</h3><p>您可以使用「忘記密碼」體驗重設流程。</p></div><button type="button" class="submit" id="support-reset">開啟重設密碼示範</button><p class="dialog-note">支援內容為靜態示例，沒有連接客服或發送訊息。</p></template>
+  <script type="module" src="brand-colors.js?v=14.8.1"></script>
 </body>
 </html>
