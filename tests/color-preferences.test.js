@@ -38,6 +38,16 @@ test('presentation tokens preserve selected colors and never overwrite financial
  for(const name of ['--positive','--negative','--text','--bg','--paper'])assert.equal(tokens[name],undefined);
  const applied={};applyColors(COLOR_PRESETS[1],{style:{setProperty:(key,value)=>applied[key]=value}});assert.equal(applied['--brand'],COLOR_PRESETS[1].primary);assert.equal(applied['--brand-rgb'],'67,133,245');
 });
+test('controls retain chosen colors through a nested report palette',()=>{
+ const chosen=colorTokens({primary:'#4385F5',accent:'#EAA6C2'}),report={'--brand':'#00CF7B','--accent-gold':'#E6C066','--action':'#79EDBA'},inherited={...chosen,...report};
+ assert.equal(inherited['--brand'],'#00CF7B');assert.equal(inherited['--ui-brand'],'#4385F5');assert.equal(inherited['--ui-accent-gold'],'#EAA6C2');assert.equal(inherited['--ui-brand-rgb'],'67,133,245');
+ assert.equal(inherited['--ui-brand-ink-dark'],chosen['--brand-ink-dark']);assert.equal(inherited['--ui-accent-ink-light'],chosen['--accent-ink-light']);
+});
+test('changing only the secondary color does not alter primary ink and vice versa',()=>{
+ const base=colorTokens(DEFAULT_COLORS),accentOnly=colorTokens({...DEFAULT_COLORS,accent:'#EAA6C2'}),primaryOnly=colorTokens({...DEFAULT_COLORS,primary:'#4385F5'});
+ for(const key of ['--brand','--brand-ink-dark','--brand-ink-light','--ui-brand-ink-dark','--ui-brand-ink-light'])assert.equal(accentOnly[key],base[key]);
+ for(const key of ['--accent-gold','--accent-ink-dark','--accent-ink-light','--ui-accent-ink-light'])assert.equal(primaryOnly[key],base[key]);
+});
 test('settings view exposes labeled native pickers, errors and browser-local scope',()=>{
  const html=colorSettingsPage({draft:DEFAULT_COLORS,dirty:false});assert.equal((html.match(/type="color"/g)||[]).length,2);assert.match(html,/for="color-primary-hex"/);assert.match(html,/id="color-accent-error"/);assert.match(html,/配色儲存於此瀏覽器/);assert.match(html,/data-color-save disabled/);assert.match(html,/class="positive"/);assert.match(html,/class="negative"/);
 });

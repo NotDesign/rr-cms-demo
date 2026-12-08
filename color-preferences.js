@@ -27,12 +27,13 @@ export function readableInk(color,background,dark){
  return dark?'#FFFFFF':'#000000';
 }
 export function colorTokens(value){
- const colors=normalizeColors(value),defaults=sameColors(colors,DEFAULT_COLORS);
- return {'--brand':colors.primary,'--brand-rgb':rgb(colors.primary).join(','),'--brand-on-fill':contrastRatio(colors.primary,'#FFFFFF')>=contrastRatio(colors.primary,'#000000')?'#FFFFFF':'#000000','--accent-gold':colors.accent,'--accent-rgb':rgb(colors.accent).join(','),
-  '--brand-ink-dark':defaults?'#79EDBA':readableInk(colors.primary,'#303335',true),
-  '--brand-ink-light':defaults?'#007D4C':readableInk(colors.primary,'#E4EEE9',false),
+ const colors=normalizeColors(value),primaryDefault=colors.primary===DEFAULT_COLORS.primary,accentDefault=colors.accent===DEFAULT_COLORS.accent;
+ const tokens={'--brand':colors.primary,'--brand-rgb':rgb(colors.primary).join(','),'--brand-on-fill':contrastRatio(colors.primary,'#FFFFFF')>=contrastRatio(colors.primary,'#000000')?'#FFFFFF':'#000000','--accent-gold':colors.accent,'--accent-rgb':rgb(colors.accent).join(','),
+  '--brand-ink-dark':primaryDefault?'#79EDBA':readableInk(colors.primary,'#303335',true),
+  '--brand-ink-light':primaryDefault?'#007D4C':readableInk(colors.primary,'#E4EEE9',false),
   '--accent-ink-dark':readableInk(colors.accent,'#303335',true),
-  '--accent-ink-light':defaults?'#805F17':readableInk(colors.accent,'#E4EEE9',false)};
+  '--accent-ink-light':accentDefault?'#805F17':readableInk(colors.accent,'#E4EEE9',false)};
+ return {...tokens,...Object.fromEntries(Object.entries(tokens).map(([key,value])=>['--ui-'+key.slice(2),value]))};
 }
 export function applyColors(value,root=document.documentElement){for(const [key,color] of Object.entries(colorTokens(value)))root.style.setProperty(key,color);if(root.dispatchEvent&&typeof CustomEvent!=='undefined')root.dispatchEvent(new CustomEvent('rr-colors-change',{detail:normalizeColors(value)}));}
 export function readColors(storage){try{const value=JSON.parse(storage.getItem(COLOR_STORAGE_KEY));return value?.schema===1?normalizeColors(value.colors):{...DEFAULT_COLORS};}catch{return {...DEFAULT_COLORS};}}

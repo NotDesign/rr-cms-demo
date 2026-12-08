@@ -7,3 +7,5 @@
 .middle-pan-target{scroll-behavior:auto!important}
 
 .color-preview-chart .color-chart-primary{stroke:var(--chart-green)}.color-preview-chart .color-chart-accent{stroke:var(--chart-amber)}.color-preview-chart .color-key-primary{background:var(--chart-green)}.color-preview-chart .color-key-accent{background:var(--chart-amber)}
+
+.ranking-track i{background:var(--report-brand)}

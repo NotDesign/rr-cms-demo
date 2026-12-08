@@ -1,4 +1,4 @@
-import {normalizeColors,DEFAULT_COLORS} from './color-preferences.js?v=14.8.1';
+import {normalizeColors,DEFAULT_COLORS} from './color-preferences.js?v=14.8.2';
 const blend=(color,target,weight)=>'#'+[1,3,5].map(i=>Math.round(parseInt(color.slice(i,i+2),16)*(1-weight)+parseInt(target.slice(i,i+2),16)*weight).toString(16).padStart(2,'0')).join('').toUpperCase();
 // Recolor the supplied SVG artwork; never change its paths, proportions or lettering.
 export function recolorLogo(svg,value){

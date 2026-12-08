@@ -1,4 +1,4 @@
-import {installColorSettings} from './color-settings.js?v=14.8.1';
+import {installColorSettings} from './color-settings.js?v=14.8.2';
 import {createSystemState,saveSystemRecord,apiLogFixtures,systemAuditEvents,SYSTEM_SECTIONS,rolePermissionKeys} from './system-management.js?v=14.8.0';
 import {systemPage,systemEditor,systemEventView,systemOrganizationField} from './system-view.js?v=14.8.0';
 export function installSystemController({data,colorStorage,openColors,operations,playerEvents=()=>[],showDialog,closeDialog,setDialog,getDialog,currentTab,renderMain,preferences,setPreferences,showClock,localize,enhance=()=>{},toast}){

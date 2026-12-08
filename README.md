@@ -1,6 +1,12 @@
-# R&R CMS HTML Demo · v14.8.1 / Login v14.6.14
+# R&R CMS HTML Demo · v14.8.2 / Login v14.6.14
 
-[開啟線上登入頁](https://notdesign.github.io/rr-cms-demo/login-demo/?v=14.6.14) · [開啟線上 Demo](https://notdesign.github.io/rr-cms-demo/?v=14.8.1#stats) · [下載最新完整專案 ZIP](https://github.com/NotDesign/rr-cms-demo/archive/refs/heads/codex/release-v14.8.1.zip) · [版本紀錄](CHANGELOG.md)
+[開啟線上登入頁](https://notdesign.github.io/rr-cms-demo/login-demo/?v=14.6.14) · [開啟線上 Demo](https://notdesign.github.io/rr-cms-demo/?v=14.8.2#stats) · [下載最新完整專案 ZIP](https://github.com/NotDesign/rr-cms-demo/archive/refs/heads/codex/release-v14.8.2.zip) · [版本紀錄](CHANGELOG.md)
+
+## 完整介面配色與暗色選單（CMS v14.8.2）
+
+補齊按鈕背景、邊框、陰影、Hover、表格內編輯／詳情／連結、圖例切換、彈窗與登入控制的配色。操作控制使用獨立品牌變數，報表的原色設定不再阻擋其中的操作元件；圖表曲線、報表資料、合計列與分隔線維持原色。登入頁 Logo、按鈕、焦點框與語言選擇一併採用已儲存配色。
+
+淺色外觀僅套用內容與工作區；左側主選單、子選單及語系按鈕維持暗色，並使用適合暗色背景的自訂品牌文字色階。
 
 ## Logo 配色與中鍵橫向拖曳（CMS v14.8.1）
 
