@@ -1,4 +1,4 @@
-export const SYSTEM_SECTIONS=[['accounts','帳號管理'],['keys','API 金鑰'],['roles','角色／權限'],['ips','IP 白名單'],['logs','API 日誌'],['settings','系統設定'],['sync','設定同步'],['audit','操作審計紀錄']];
+export const SYSTEM_SECTIONS=[['accounts','帳號管理'],['keys','API 金鑰'],['roles','角色／權限'],['ips','IP 白名單'],['logs','API 日誌'],['settings','系統設定'],['colors','配色設定'],['sync','設定同步'],['audit','操作審計紀錄']];
 export const PERMISSIONS=[['reports:read','報表查閱'],['players:read','玩家查閱'],['games:write','遊戲編輯'],['rules:publish','規則發布'],['sites:write','現金網管理'],['system:write','系統管理'],['audit:read','審計查閱']];
 export const systemLabels={active:'啟用',disabled:'停用',locked:'鎖定',invited:'待啟用',revoked:'已撤銷',expired:'已到期'};
 const clone=v=>JSON.parse(JSON.stringify(v));

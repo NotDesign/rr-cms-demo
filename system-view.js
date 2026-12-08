@@ -2,7 +2,7 @@ import {escape as e,money} from './core.js?v=14.5.0';
 import {uiIcon} from './ui-icons.js?v=14.4.8';
 import {managementTable as table,managementMetric as metric} from './game-management-view.js?v=14.7.0';
 import {operationsTime} from './game-operations.js?v=14.5.2';
-import {PERMISSIONS,ROLE_LEVELS,rolePermissionKeys,roleOrganizationIds,systemLabels,SYSTEM_SECTIONS,apiLogFixtures,systemAuditEvents} from './system-management.js?v=14.5.0';
+import {PERMISSIONS,ROLE_LEVELS,rolePermissionKeys,roleOrganizationIds,systemLabels,SYSTEM_SECTIONS,apiLogFixtures,systemAuditEvents} from './system-management.js?v=14.8.0';
 import {syncView} from './cms-rule-view.js?v=14.7.0';
 import {syncCounts} from './cms-configuration.js?v=14.5.3';
 const button=(text,attrs,cls='')=>'<button class="button small '+cls+'" '+attrs+'>'+text+'</button>';
@@ -42,7 +42,7 @@ export function systemPage(data,state,operations,section,ui={},preferences={},pl
  }else if(section==='sync'){
   const counts=syncCounts(operations.configuration);metrics=metric('sync','同步批次',operations.configuration.batches.length)+metric('clock','待同步',counts.pending+counts.applying)+metric('check','已套用',counts.success)+metric('activity','失敗',counts.failed);body=syncView(data,operations);
  }else{
-  body='<div class="sys-preferences"><article>'+uiIcon('clock')+'<h2>時間與時區</h2><strong data-system-timezone>'+e(preferences.timeZone||'Asia/Taipei')+'</strong>'+button('設定時區','data-sys-clock="true"')+'</article><article>'+uiIcon('globe')+'<h2>介面語言</h2>'+field('語言','sys-language',select('sys-language',[['zh-Hant','繁體中文'],['vi','Tiếng Việt'],['th','ไทย']],preferences.locale||'zh-Hant'))+'</article><article>'+uiIcon('layers')+'<h2>顯示外觀</h2>'+field('外觀','sys-theme',select('sys-theme',[['dark','深色'],['light','淺色']],preferences.theme||'dark'))+'</article><article>'+uiIcon('server')+'<h2>工作環境</h2><strong>R&R CMS Demo</strong><span class="mg-status gold">示例設定</span>'+button('查看同步紀錄','data-cms-sync="all"')+'</article></div>';
+  body='<div class="sys-preferences"><article>'+uiIcon('clock')+'<h2>時間與時區</h2><strong data-system-timezone>'+e(preferences.timeZone||'Asia/Taipei')+'</strong>'+button('設定時區','data-sys-clock="true"')+'</article><article>'+uiIcon('globe')+'<h2>介面語言</h2>'+field('語言','sys-language',select('sys-language',[['zh-Hant','繁體中文'],['vi','Tiếng Việt'],['th','ไทย']],preferences.locale||'zh-Hant'))+'</article><article>'+uiIcon('layers')+'<h2>顯示外觀</h2>'+field('外觀','sys-theme',select('sys-theme',[['dark','深色'],['light','淺色']],preferences.theme||'dark'))+'</article><article>'+uiIcon('sliders')+'<h2>品牌配色</h2><p>自訂主色與輔助色，預覽後儲存。</p>'+button('開啟配色設定','data-sys-colors')+'</article><article>'+uiIcon('server')+'<h2>工作環境</h2><strong>R&R CMS Demo</strong><span class="mg-status gold">示例設定</span>'+button('查看同步紀錄','data-cms-sync="all"')+'</article></div>';
  }
  return '<div class="page system-page"><div class="page-heading"><div><h1>'+title+'</h1>'+(section==='logs'?'<p class="mg-intro">'+e(data.date)+' · UTC+8</p>':'')+'</div><span class="badge">互動示範</span></div>'+(metrics?'<div class="mg-metrics">'+metrics+'</div>':'')+'<section class="mg-surface">'+tools+body+'</section></div>';
 }

@@ -1,3 +1,4 @@
+import {applyColors,readColors} from './color-preferences.js?v=14.8.0';
 import {installCurrencyDisplay} from './currency-controller.js?v=14.5.2';
 import {withOriginalCurrency} from './currency-display.js?v=14.5.0';
 import {infoCard} from './metric-card.js?v=14.5.0';
@@ -9,8 +10,8 @@ import {BUSINESS_SECTIONS} from './business-management.js?v=14.5.5';
 import {installBusinessController} from './business-management-controller.js?v=14.7.0';
 import {PLAYER_SECTIONS} from './player-management.js?v=14.5.5';
 import {installPlayerController} from './player-management-controller.js?v=14.7.0';
-import {SYSTEM_SECTIONS} from './system-management.js?v=14.5.0';
-import {installSystemController} from './system-controller.js?v=14.7.0';
+import {SYSTEM_SECTIONS} from './system-management.js?v=14.8.0';
+import {installSystemController} from './system-controller.js?v=14.8.0';
 import {poolPartnersView} from './jackpot-partnership-view.js?v=14.7.0';
 import {money,signed,number,tone,financialTone,organizationRecords,escape as e,playerId,scenario,columnIndex,rowRecordId,defaultFilters,filterRecords,filterReportColumns,hasColumnFilter,visibleFreezeCount,totals as baseTotals,rowsFor,summaryFor,tableTotals,migrateWorkspace,sortedRows,csv,balances,fishingDetail,chessDetail,datePresetRange,detailTableTotals,defaultFreezeCount,selectionValues,matchesSelection,reconcileFilters} from './core.js?v=14.5.0';
 import {gameIdentity,gameCards,trendChart,gameMetrics} from './detail-views.js?v=14.5.3';
@@ -45,6 +46,8 @@ import {hydrateConfiguration,queueLegacyChange,deployedRtp,compactGameOperations
 import {ruleManagerPage} from './cms-rule-view.js?v=14.7.0';
 import {installCmsController} from './cms-controller.js?v=14.7.0';
 
+const colorStorage={getItem:key=>localStorage.getItem(key),setItem:(key,value)=>localStorage.setItem(key,value)};
+applyColors(readColors(colorStorage));
 const DATA=await fetch('./data/demo-data.json?v=9').then(r=>{if(!r.ok)throw Error('資料載入失敗');return r.json();}).then(data=>withOriginalCurrency(()=>expandDemoScenarios(data)));
 const CLIENT_PARAMETERS=await fetch('./data/customer-parameters.json?v=14.5.2').then(r=>{if(!r.ok)throw Error('逐筆示例資料載入失敗');return r.json();});
 const defs=new Map(DATA.reports.map(d=>[d.key,d]));
@@ -56,7 +59,7 @@ const menus=[
  ['games','遊戲管理',GAME_SECTIONS.map(([,label])=>label)],
  ['merchant','商戶與渠道',BUSINESS_SECTIONS.merchant.map(([,label])=>label)],['players','玩家管理',PLAYER_SECTIONS.map(([,label])=>label)],
  ['settlement','傭金與結算',['傭金規則','渠道價差','GGR 結算','週結／月結','結算報表']],
- ['system','系統管理',['帳號管理','API 金鑰','角色／權限','IP 白名單','API 日誌','系統設定','設定同步','操作審計紀錄']]
+ ['system','系統管理',SYSTEM_SECTIONS.map(([,label])=>label)]
 ];
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const img=(file,alt='')=>'<img src="assets/figma/'+file+'" alt="'+e(alt)+'" loading="eager">';
@@ -129,14 +132,14 @@ function submenuIcon(label,def){
  if(category==='jackpot')return uiIcon(({'累積獎池列表':'jackpot','累積獎池規則':'shield','參與遊戲':'games','中獎紀錄':'receipt','累積獎池報表':'reports'})[label]);
  if(category==='games')return uiIcon(({'遊戲列表':'games','遊戲分類':'layers','遊戲規則':'receipt','RTP 設定檔':'percent','遊戲上下架':'power','維護管理':'tools'})[label]);
  if(category==='players')return uiIcon(({'玩家總覽':'dashboard','玩家列表':'id','風險與 BOT':'target','凍結與封鎖':'shield','玩家操作紀錄':'audit'})[label]);
- if(category==='system')return uiIcon(({'帳號管理':'players','API 金鑰':'key','角色／權限':'roles','IP 白名單':'network','API 日誌':'api','系統設定':'settings','設定同步':'sync','操作審計紀錄':'audit'})[label]);
+ if(category==='system')return uiIcon(({'帳號管理':'players','API 金鑰':'key','角色／權限':'roles','IP 白名單':'network','API 日誌':'api','系統設定':'settings','配色設定':'sliders','設定同步':'sync','操作審計紀錄':'audit'})[label]);
  if(category==='promotion')return uiIcon(({'活動中心':'promotion','RTP 活動':'target','免費旋轉':'slot','紅利／獎勵':'coins','活動紀錄':'calendar'})[label]);
  if(category==='merchant')return uiIcon(({'全部機構':'channels','API 中介':'api','遊戲集成商':'network','包網商':'layers','現金網':'wallet','第一層代理':'id','第二層代理':'players'})[label]);
  if(category==='settlement')return uiIcon(({'傭金規則':'percent','渠道價差':'profit','GGR 結算':'wallet','週結／月結':'calendar','結算報表':'reports'})[label]);
  return uiIcon(category==='dashboard'?({'總覽':'dashboard','遊戲表現':'reports','最近投注':'clock'})[label]:def?reportIcons[def.key]:/獎池|中獎/.test(label)?'jackpot':/帳號|玩家/.test(label)?'players':/權限|白名單|金鑰/.test(label)?'shield':/日誌|紀錄|記錄|報表/.test(label)?'receipt':/現金網/.test(label)?'wallet':/包網|機構|API|渠道/.test(label)?'channels':/遊戲|RTP/.test(label)?'games':/傭金|結算|價差/.test(label)?'wallet':/活動|紅利|免費/.test(label)?'promotion':'settings');
 }
 function renderRail(){
-  $('#rail').innerHTML='<a class="brand" href="#dashboard" data-action="home" aria-label="R&R 儀表板">'+'<img src="assets/rr-logo.svg" alt="R&R" width="108" height="82">'+'</a><nav class="nav-categories">'+menus.map(([key,label])=>'<button class="category '+(category===key?'active':'')+'" data-category="'+key+'" aria-label="'+label+'" aria-expanded="'+(category===key&&submenuOpen)+'">'+navIcon(key)+'<span>'+label+'</span></button>').join('')+'</nav><div class="rail-footer"><button class="language-trigger" data-action="language" aria-expanded="'+languageOpen+'" aria-haspopup="menu">'+img('f6d64.svg')+'<span>繁體中文</span><span class="chevron">'+uiIcon('chevronDown')+'</span></button><small class="version">DEMO · v14.7.0</small></div>';
+  $('#rail').innerHTML='<a class="brand" href="#dashboard" data-action="home" aria-label="R&R 儀表板">'+'<img src="assets/rr-logo.svg" alt="R&R" width="108" height="82">'+'</a><nav class="nav-categories">'+menus.map(([key,label])=>'<button class="category '+(category===key?'active':'')+'" data-category="'+key+'" aria-label="'+label+'" aria-expanded="'+(category===key&&submenuOpen)+'">'+navIcon(key)+'<span>'+label+'</span></button>').join('')+'</nav><div class="rail-footer"><button class="language-trigger" data-action="language" aria-expanded="'+languageOpen+'" aria-haspopup="menu">'+img('f6d64.svg')+'<span>繁體中文</span><span class="chevron">'+uiIcon('chevronDown')+'</span></button><small class="version">DEMO · v14.8.0</small></div>';
   const trigger=$('.language-trigger');trigger.querySelector('span').textContent=languageNames[locale];trigger.title=languageNames[locale];
   let old=$('.language-menu');if(old)old.remove();
   if(languageOpen)document.body.insertAdjacentHTML('beforeend','<div class="language-menu" role="menu">'+Object.entries(languageNames).map(([code,name])=>'<button data-lang="'+code+'" role="menuitemradio" aria-checked="'+(locale===code)+'">'+(locale===code?'✓　':'　　')+(code==='vi'?'VN · ':code==='th'?'TH · ':'')+name+'</button>').join('')+'</div>');
@@ -272,6 +275,7 @@ function renderContent(){
   $('#content').innerHTML='<div class="page"><div class="page-heading"><div><h1>'+e(d.title)+'</h1><p class="breadcrumb">遊戲報表 / '+e(d.title)+'</p></div><div class="acct-heading-actions">'+(d.key==='all'?'<button class="button" data-accounting-open>'+uiIcon('wallet')+'收費與收入來源</button>':'')+'<span class="badge">模擬資料</span></div></div>'+filtersHtml(d)+(['slots','fishing','all'].includes(d.key)?'<div class="detail-grain-actions">'+(d.key!=='slots'?'<button class="button" data-explorer-open="fish_bullets">'+uiIcon('target')+'逐發子彈明細</button>':'')+(d.key!=='fishing'?'<button class="button" data-explorer-open="slot_events">'+uiIcon('slot')+'逐次旋轉明細</button>':'')+'<button class="button" data-explorer-client>客戶 CSV 完整示例</button></div>':'')+summaryHtml(d,rs)+(d.key==='stats'?statsViewControl():'')+(d.key==='stats'&&t.statsView!=='table'?statisticsDashboard(rs,t.filters,t.shareMetric,t.chartHidden,DATA.organizations):tableHtml(d,rs,rows)+(d.key==='stats'?wagerRegionTable(rs,DATA.organizations,t.filters):''))+'<p class="page-note">模擬資料 · USDT · UTC+8 · 派彩含本金；玩家淨盈虧＝派彩−（實扣投注−退款）；營運淨輸贏 為其相反數（未扣分潤與費用）。各頁使用同一組資料。</p></div>';
 }
 function render({keepMulti=false}={}){
+  systemController?.syncPage();
   const previousCharts=captureChartState($('#content'));
   chartInteractions.hide();
   if(!keepMulti)closeMulti();
@@ -990,7 +994,7 @@ const chartInteractions=installChartInteractions({translate:tr});
 infoCards=installInfoCards({pageScope:()=>current().key,translate:tr,localize:root=>localize(root,locale),toast});
 installRegionCharts({beforeChange:()=>chartInteractions.hide(),translate:tr,onRender:root=>{localized(root);selectControls.enhance();}});
 cmsController=installCmsController({data:DATA,getState:()=>gameOperations,loadState:readLatestOperations,commitState:commitOperations,renderMain:()=>render(),showDialog,closeDialog,getDialog:()=>dialogState,setDialog:value=>{dialogState=value;},localize:localized,translate:tr,toast,enhance:()=>selectControls.enhance(),currentTab:current,openManager:(kind,gameId)=>{if(kind==='game')openGameManagement('rules',gameId);else openJackpotPage('rules');current().ruleUI={gameId};render();}});
-systemController=installSystemController({data:DATA,playerEvents:()=>[...(playersController?.audit()||[]),...(businessController?.audit()||[])],operations:()=>gameOperations,showDialog,closeDialog,setDialog:value=>{dialogState=value;},getDialog:()=>dialogState,currentTab:current,renderMain:()=>render(),preferences:()=>({timeZone,locale,theme:document.documentElement.dataset.theme||'dark'}),setPreferences:values=>{if(values.locale&&languageNames[values.locale])locale=values.locale;if(['light','dark'].includes(values.theme))document.documentElement.dataset.theme=values.theme;persist();render();},showClock:showClockSettings,localize:localized,enhance:()=>selectControls.enhance(),toast});
+systemController=installSystemController({data:DATA,colorStorage,openColors:()=>openSystemSection('colors'),playerEvents:()=>[...(playersController?.audit()||[]),...(businessController?.audit()||[])],operations:()=>gameOperations,showDialog,closeDialog,setDialog:value=>{dialogState=value;},getDialog:()=>dialogState,currentTab:current,renderMain:()=>render(),preferences:()=>({timeZone,locale,theme:document.documentElement.dataset.theme||'dark'}),setPreferences:values=>{if(values.locale&&languageNames[values.locale])locale=values.locale;if(['light','dark'].includes(values.theme))document.documentElement.dataset.theme=values.theme;persist();render();},showClock:showClockSettings,localize:localized,enhance:()=>selectControls.enhance(),toast});
 playersController=installPlayerController({data:DATA,currentTab:current,renderMain:()=>render(),showDialog,closeDialog,getDialog:()=>dialogState,setDialog:value=>{dialogState=value;},openPlayer,openPlayerPage,saveView,onAudit:()=>systemController?.refresh(),toast,localize:localized});
 businessController=installBusinessController({data:DATA,currentTab:current,showDialog,closeDialog,getDialog:()=>dialogState,setDialog:value=>{dialogState=value;},renderMain:()=>render(),saveView,onAudit:()=>systemController?.refresh(),toast,localize:localized});
 accountingController=installAccountingController({data:DATA,currentTab:current,renderMain:()=>render(),showDialog,closeDialog,saveView,queryForm,setDialog:value=>{dialogState=value;},rememberDetail,detailNavigation,organizations:liveOrganizations,toast,localize:localized});

@@ -1,6 +1,12 @@
-# R&R CMS HTML Demo · v14.7.0 / Login v14.6.14
+# R&R CMS HTML Demo · v14.8.0 / Login v14.6.14
 
-[開啟線上登入頁](https://notdesign.github.io/rr-cms-demo/login-demo/?v=14.6.14) · [開啟線上 Demo](https://notdesign.github.io/rr-cms-demo/?v=14.7.0#stats) · [下載最新完整專案 ZIP](https://github.com/NotDesign/rr-cms-demo/archive/refs/heads/codex/release-v14.6.14.zip) · [版本紀錄](CHANGELOG.md)
+[開啟線上登入頁](https://notdesign.github.io/rr-cms-demo/login-demo/?v=14.6.14) · [開啟線上 Demo](https://notdesign.github.io/rr-cms-demo/?v=14.8.0#stats) · [下載最新完整專案 ZIP](https://github.com/NotDesign/rr-cms-demo/archive/refs/heads/codex/release-v14.8.0.zip) · [版本紀錄](CHANGELOG.md)
+
+## 客戶配色設定（CMS v14.8.0）
+
+由「系統管理 → 配色設定」開啟，也可從「系統設定 → 品牌配色」進入。主色與輔助色支援原生選色器、HEX 色碼及四組配色提案，即時預覽導覽、按鈕、圖示與圖表；可切換深淺外觀。按「儲存配色」後保存在此瀏覽器，重新開啟與同源分頁會沿用；取消或離開本頁會還原未儲存變更。「恢復預設」先預覽原始綠金配色，仍須儲存才會保留。
+
+自訂色用於品牌呈現，獲利綠色、虧損紅色與一般文字維持原本語意。文字色階依深淺背景調整，選定的原始色碼則保持不變。此為瀏覽器端示範，未連接帳號或組織層級設定服務，登入頁美術不受影響。
 
 ## Logo favicon（Login v14.6.14）
 
