@@ -1,11 +1,14 @@
-/* Data colors have stable meanings and do not follow customer brand choices. */
-:root{--report-brand:#00cf7b;--report-accent:#e6c066;--report-accent-ink:#e6c066;--report-action:#79edba;--report-action-line:rgba(25,230,153,.4);--chart-green:#69e7b3;--chart-amber:#e6c066;--table-hover:#202c28}
-[data-theme=light]{--report-accent-ink:#805f17;--report-action:#007d4c;--report-action-line:rgba(0,130,85,.4);--chart-green:#008653;--chart-amber:#aa7510;--table-hover:#e4eee9}
-:is(.report-table,.mini-table,.analytics-card,.operation-metrics,.metric-card,.acct-table,.mg-table,.pm-table,.biz-table,.performance-rank-list,.ranking-list,.hour-bars,.trend-chart,.chart-tooltip,.color-preview-chart,.color-preview-metric,.jp-chart){--brand:var(--report-brand);--brand-rgb:0,207,123;--accent-gold:var(--report-accent);--accent-rgb:230,192,102;--accent-gold-ink:var(--report-accent-ink);--action:var(--report-action);--action-line:var(--report-action-line);--action-fill:rgba(0,207,123,.15);--hover-fill:rgba(0,207,153,.1);--glass-line:rgba(171,235,209,.22);--warning-line:rgba(230,192,102,.34);--warning-fill:rgba(230,192,102,.1)}
-[data-theme=light] :is(.report-table,.mini-table,.analytics-card,.operation-metrics,.metric-card,.acct-table,.mg-table,.pm-table,.biz-table,.performance-rank-list,.ranking-list,.hour-bars,.trend-chart,.chart-tooltip,.color-preview-chart,.color-preview-metric,.jp-chart){--action-fill:rgba(0,160,102,.12);--hover-fill:rgba(0,164,115,.1);--glass-line:rgba(0,112,75,.22)}
+/* Only plotted series retain a fixed data palette. Table surfaces use the live brand. */
+:root{--report-brand:#00cf7b;--report-accent:#e6c066;--report-accent-ink:#e6c066;--chart-green:#69e7b3;--chart-amber:#e6c066}
+[data-theme=light]{--report-accent-ink:#805f17;--chart-green:#008653;--chart-amber:#aa7510}
 .middle-pan-active,.middle-pan-active *{cursor:grabbing!important;user-select:none!important;-webkit-user-select:none!important}
 .middle-pan-target{scroll-behavior:auto!important}
 
 .color-preview-chart .color-chart-primary{stroke:var(--chart-green)}.color-preview-chart .color-chart-accent{stroke:var(--chart-amber)}.color-preview-chart .color-key-primary{background:var(--chart-green)}.color-preview-chart .color-key-accent{background:var(--chart-amber)}
 
 .ranking-track i{background:var(--report-brand)}
+
+.jp-ranking .ranking-track>i,.jp-funding-bar>i{background:var(--report-accent)}
+
+/* Summary rules must outrank generic last-row border removal, including frozen cells. */
+:is(.report-table,.mini-table,.mg-table,.acct-table)[class] :is(tr.totals-row,tr.mini-totals,tr.mg-totals,tr.jp-total,tr.acct-totals)>:is(th,td){border-bottom:1px solid var(--action-line)}

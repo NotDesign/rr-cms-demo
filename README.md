@@ -1,6 +1,12 @@
-# R&R CMS HTML Demo · v14.8.2 / Login v14.6.14
+# R&R CMS HTML Demo · v14.8.3 / Login v14.6.14
 
-[開啟線上登入頁](https://notdesign.github.io/rr-cms-demo/login-demo/?v=14.6.14) · [開啟線上 Demo](https://notdesign.github.io/rr-cms-demo/?v=14.8.2#stats) · [下載最新完整專案 ZIP](https://github.com/NotDesign/rr-cms-demo/archive/refs/heads/codex/release-v14.8.2.zip) · [版本紀錄](CHANGELOG.md)
+[開啟線上登入頁](https://notdesign.github.io/rr-cms-demo/login-demo/?v=14.6.14) · [開啟線上 Demo](https://notdesign.github.io/rr-cms-demo/?v=14.8.3#stats) · [下載最新完整專案 ZIP](https://github.com/NotDesign/rr-cms-demo/archive/refs/heads/codex/release-v14.8.3.zip) · [版本紀錄](CHANGELOG.md)
+
+## 表格與淺色按鈕完整配色（CMS v14.8.3）
+
+表格合計列、固定欄位、合計底線、Hover、排序、篩選標記及選取狀態均採用目前主色。移除包住整張報表的固定綠金色繼承規則，只有圖表數據序列及財務綠紅語意色使用固定數據色。配色設定中加入真正使用共用表格樣式的合計列預覽。
+
+淺色按鈕保留「主要按鈕用主色，其餘按鈕用輔助色」，文字、底色、邊框、Hover、陰影皆依所選色計算；內容底色與分隔線使用中性灰，左側主／子選單維持暗色。
 
 ## 完整介面配色與暗色選單（CMS v14.8.2）
 
